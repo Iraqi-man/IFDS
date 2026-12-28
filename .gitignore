@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+streamlit.log
+ollama.log
+.venv/.deps-installed
+*.recompressed.jpg
+outputs/
+data/eval/
+tools/eval_results.csv
+eval-subsets.tar.gz

@@ -1,0 +1,28 @@
+# ---- UI ----
+streamlit==1.35.0
+
+# ---- Classical image pipeline ----
+opencv-contrib-python==4.9.0.80
+Pillow==10.3.0
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.0
+plotly==5.22.0
+
+# ---- Report export ----
+fpdf2==2.7.9
+jinja2==3.1.4
+
+# ---- Utilities ----
+tqdm==4.66.4
+python-dotenv==1.0.1
+
+# ---- AI model layer (IFDS) ----
+h5py==3.11.0
+tensorflow==2.16.1
+keras==3.3.3
+seaborn==0.13.2
+scikit-learn==1.5.0
+
+# ---- Streamlit table support ----
+pyarrow<18
