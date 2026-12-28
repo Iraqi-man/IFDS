@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
+import re
+
 import html
 from typing import Any
 
 import streamlit as st
 
 from src.agent.forensics_agent import analyze_with_agent
+
+
+def _clean_ui_text(value: str) -> str:
+    if not value:
+        return ""
+    value = re.sub(r"<think>.*?</think>", "", value, flags=re.DOTALL | re.IGNORECASE)
+    value = re.sub(r"<think>.*$", "", value, flags=re.DOTALL | re.IGNORECASE)
+    return value.strip()
 
 
 def render_ai_agent_panel(
@@ -31,6 +41,9 @@ def render_ai_agent_panel(
         if "model" in sig.parameters:
             kwargs["model"] = model
         report = analyze_with_agent(results, **kwargs)
+        for _attr in ("summary", "assessment", "raw_text", "text"):
+            if hasattr(report, _attr) and isinstance(getattr(report, _attr), str):
+                setattr(report, _attr, _clean_ui_text(getattr(report, _attr)))
 
     badge = "LLM" if report.used_llm else "Rule-based"
     model = html.escape(report.model_name)

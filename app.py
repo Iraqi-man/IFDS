@@ -280,11 +280,11 @@ def render_sidebar() -> AnalysisSelection:
         )
         st.text_input(
             "Ollama model",
-            value=st.session_state.get("ollama_model_input", "qwen2.5:1.5b"),
+            value=st.session_state.get("ollama_model_input", "qwen3:1.7b"),
             key="ollama_model_input",
-            help="Example: qwen2.5:1.5b, llama3.2:1b",
+            help="Example: qwen3:1.7b, llama3.2:1b",
         )
-        model_name = st.session_state.get("ollama_model_input", "qwen2.5:1.5b")
+        model_name = st.session_state.get("ollama_model_input", "qwen3:1.7b")
         _status = check_ollama_status(model=model_name, timeout=0.7)
         if _status["online"] and _status["model_available"]:
             st.success(f"Ollama online · {model_name} ready")
@@ -503,7 +503,7 @@ def main() -> None:
     render_ai_agent_panel(
         results,
         prefer_llm=st.session_state.get("use_ollama", True),
-        model=st.session_state.get("ollama_model_input", "qwen2.5:1.5b"),
+        model=st.session_state.get("ollama_model_input", "qwen3:1.7b"),
     )
 
     Path(image_a_path).unlink(missing_ok=True)

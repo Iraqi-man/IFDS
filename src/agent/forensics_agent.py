@@ -7,6 +7,8 @@
 
 from __future__ import annotations
 
+import re
+
 import json
 import os
 import urllib.request
@@ -184,7 +186,7 @@ def _deterministic_report(signals: dict[str, Any]) -> AgentReport:
 
 
 def check_ollama_status(
-    model: str = "qwen2.5:1.5b",
+    model: str = "qwen3:1.7b",
     host: str | None = None,
     timeout: float = 1.0,
 ) -> dict[str, Any]:
@@ -202,9 +204,17 @@ def check_ollama_status(
         return {"online": False, "model_available": False, "models": []}
 
 
+def strip_thinking(text: str) -> str:
+    if not text:
+        return ""
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = re.sub(r"<think>.*$", "", cleaned, flags=re.DOTALL | re.IGNORECASE)
+    return cleaned.strip()
+
+
 def _try_ollama(
     signals: dict[str, Any],
-    model: str = "qwen2.5:1.5b",
+    model: str = "qwen3:1.7b",
 ) -> AgentReport | None:
     host = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
     prompt = (
@@ -225,7 +235,7 @@ def _try_ollama(
     try:
         with urllib.request.urlopen(req, timeout=90) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-        text = data.get("response", "").strip()
+        text = strip_thinking(data.get("response", "")).strip()
         if not text:
             return None
         return AgentReport(
@@ -243,7 +253,7 @@ def _try_ollama(
 def analyze_with_agent(
     results: dict[str, Any],
     prefer_llm: bool = True,
-    model: str = "qwen2.5:1.5b",
+    model: str = "qwen3:1.7b",
 ) -> AgentReport:
     signals = _collect_signals(results)
     det = _deterministic_report(signals)
