@@ -1,4 +1,4 @@
-"""SHA-256 hashing, pixel-wise difference, and JSON/TXT report (Demo1.pdf)."""
+"""SHA-256 hashing, pixel-wise difference, and JSON/TXT report."""
 import hashlib
 import json
 from pathlib import Path

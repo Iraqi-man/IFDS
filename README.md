@@ -78,7 +78,7 @@ No single method is reliable on its own. A **weighted ensemble** of classical de
 - Sidebar toggles:
   - **Classical**: SIFT, SURF, AKAZE, ORB *(SURF requires OpenCV built with `OPENCV_ENABLE_NONFREE`; skipped in standard installs)*
   - **AI Models**: Xception CNN, EfficientNet CNN + LSTM, Grad-CAM, optional **Claim Photo Integrity v4** (phone / AI-generated image screening)
-  - **Advanced Forensics (Demo1)**: ELA, Sobel & histogram
+  - **Advanced Forensics**: ELA, Sobel & histogram
 - Results:
   - Weighted **Overall Verdict** (`Authentic` / `Tampered` / `Review needed`)
   - Classical algorithm cards
@@ -132,4 +132,6 @@ No single method is reliable on its own. A **weighted ensemble** of classical de
 - `test` — runs `pytest tests/` inside the project venv
 - `clean` — removes `.venv`, `streamlit.log`, `ollama.log`
 
+## Acknowledgements
 
+This repository builds upon [IFDS](https://github.com/mo-tunn/IFDS), originally created by **Mete Kizilcik** and distributed under the MIT License. Thank you for open-sourcing the foundational project. The original copyright and license notice in `LICENSE` remain intact alongside local modifications and additions.

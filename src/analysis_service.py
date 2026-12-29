@@ -1,6 +1,6 @@
 """
 @file analysis_service.py
-@brief Orchestrates classical, AI, and Demo1 forensics analysis without letting one failure stop the run.
+@brief Orchestrates classical, AI, and extended forensics analysis without letting one failure stop the run.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ class AnalysisSelection:
     run_xception: bool = True
     run_efficientnet: bool = True
     run_gradcam: bool = True
-    # Demo1 forensics additions
+    # extended forensics additions
     run_ela: bool = True
     run_sobel_hist: bool = True
     run_claim_photo: bool = False
@@ -53,7 +53,7 @@ class AnalysisBundle:
 
 
 class AnalysisService:
-    """Runs selected IFDS detectors, AI models, and Demo1 forensics for a single image."""
+    """Runs selected IFDS detectors, AI models, and extended forensics for a single image."""
 
     def __init__(
         self,
@@ -175,7 +175,7 @@ class AnalysisService:
         return results
 
     def run_forensics(self, image: np.ndarray, selection: AnalysisSelection) -> dict[str, Any]:
-        """Compute Demo1 forensics features (ELA, ELA stats, Sobel, histogram)."""
+        """Compute extended forensics features (ELA, ELA stats, Sobel, histogram)."""
         out: dict[str, Any] = {}
         try:
             if selection.run_ela:

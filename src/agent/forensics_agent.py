@@ -1,6 +1,6 @@
 """
 @file forensics_agent.py
-@brief AI Forensic Analyst: turns structured IFDS + Demo1 signals into a
+@brief AI Forensic Analyst: turns structured IFDS + extended signals into a
        natural-language forensic summary. Uses local Ollama if available,
        otherwise falls back to a deterministic expert analyst.
 """

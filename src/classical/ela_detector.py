@@ -1,4 +1,4 @@
-"""ELA, histogram, and Sobel feature extraction (Demo1.pdf pipeline)."""
+"""ELA, histogram, and Sobel feature extraction pipeline."""
 from pathlib import Path
 import tempfile
 from typing import Any
@@ -84,7 +84,7 @@ def analyze_array(
     jpeg_quality: int = 90,
     ela_scale: int = 10,
 ) -> dict[str, Any]:
-    """Return all Demo1 signals for an RGB uint8 image array."""
+    """Return all extended signals for an RGB uint8 image array."""
     ela = compute_ela_array(image_rgb, quality=jpeg_quality, scale=ela_scale)
     return {
         "ela": ela,  # RGB uint8

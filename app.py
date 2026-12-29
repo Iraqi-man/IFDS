@@ -256,7 +256,7 @@ def render_sidebar() -> AnalysisSelection:
                  "It does NOT detect copy-move/splicing tampering and is excluded from the tampering verdict.",
         )
 
-        st.subheader("Advanced Forensics (Demo1)")
+        st.subheader("Advanced Forensics")
         run_ela = st.toggle(
             "ELA (Error Level Analysis)",
             value=True,

@@ -1,4 +1,4 @@
-"""Streamlit UI components for Demo1 forensics (ELA, Sobel, Histogram, Pair Comparison)."""
+"""Streamlit UI components for extended forensics (ELA, Sobel, Histogram, Pair Comparison)."""
 from __future__ import annotations
 
 import html
